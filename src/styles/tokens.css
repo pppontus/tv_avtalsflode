@@ -1,0 +1,14 @@
+:root {
+  --color-primary: #137fec;
+  --color-primary-dark: #0f66bd;
+  --color-bg-light: #f6f7f8;
+  --color-bg-dark: #101922;
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #1a2632;
+  --color-text-main: #0d141b;
+  --color-text-muted: #6b7280;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --shadow-soft: 0 12px 32px -24px rgba(15, 23, 42, 0.35);
+  --font-display: "Inter", sans-serif;
+}
