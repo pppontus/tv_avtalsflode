@@ -15,14 +15,14 @@
 Default flow order:
 
 1. `/address` – Var ska du ha el?
-2. `/plan` – Välj elavtal
-3. `/bankid` – BankID start + signering (internal step state)
-4. `/confirm` – Bekräfta uppgifter (internal view state)
+2. `/area` – Välj elområde (om adress fylls senare)
+3. `/plan` – Välj elavtal
+4. `/confirm` – Bekräfta uppgifter (flödessteg)
 5. `/success` – Bekräftelsesida
 6. `/contact` – Kontakta oss (modal)
 7. `/assist` – Vi hjälper dig att teckna
 
-Launcher lives at `/` with quick links.
+Root `/` redirects to the first step (`/address`).
 
 ## API calls per step (mocked)
 
@@ -32,10 +32,9 @@ These are logged to the Data Flow panel and `window.__flowLog`.
   - `searchAddress` (input: `{ query }`) → output: `{ addressLine, addressCity, area }`
 - Plan
   - `getPlans` (input: `{ area }`) → output: `{ area, plans[] }`
-- BankID
-  - `startBankId` (input: `{ method }`) → output: `{ status, orderRef, autoStartToken }`
-  - `confirmBankId` (input: `{ orderRef }`) → output: `{ status }`
 - Confirm
+  - `startBankId` (input: `{ method }`) → output: `{ status, orderRef, autoStartToken }`
+  - `fetchBankIdProfile` (input: `{}`) → output: `{ contactName, contactPhone, contactEmail, addressLine, addressCity, area }`
   - `fetchFacility` (input: `{}`) → output: `{ facilityId, status }`
   - `submitAgreement` (input: `{ payload }`) → output: `{ status, agreementId }`
 - Contact / Assist
@@ -55,3 +54,4 @@ These are logged to the Data Flow panel and `window.__flowLog`.
 - Tailwind is used for UI; keep existing class names when possible.
 - Shared layout: `AppShell`, `TopBar`, `FooterActions`.
 - Mocked data is stored in `flowState` and persisted in `localStorage`.
+# tv_avtalsflode
